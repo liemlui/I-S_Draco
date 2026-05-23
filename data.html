@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PNG Population Policy — Where &amp; Who</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pyramid-label { font-family: 'DM Mono', monospace; font-size: 11px; fill: #3d3a30; }
+    .pyramid-bar-m { fill: #2d6a4f; }
+    .pyramid-bar-f { fill: #b5832a; }
+    .map-water { fill: #d6eaf4; }
+    .map-land { fill: #c8dfc0; }
+    .map-png { fill: #2d6a4f; }
+    .map-dense { fill: #1a3a28; }
+    .map-medium { fill: #40916c; }
+    .map-sparse { fill: #74c69d; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .photo-card {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .photo-placeholder {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .photo-card .photo-cap {
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-family: 'DM Mono', monospace;
+      border-top: 1px solid var(--border-soft);
+    }
+    .photo-card .photo-cap strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.85rem;
+      margin-bottom: 0.2rem;
+    }
+    .legend-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--ink-soft); margin: 0.3rem 0; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      PNG Population Policy
+      <span>Population Consultant Report · 2025–2026</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Fact Sheet</a></li>
+      <li><a href="data.html" class="active">Where &amp; Who</a></li>
+      <li><a href="inquiry.html">Socio-Economics</a></li>
+      <li><a href="evaluation.html">Decision Room</a></li>
+      <li><a href="bibliography.html">Bibliography</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="hero-badge">Data Analysis · IB MYP Grade 8</div>
+  <h1>Where &amp; Who</h1>
+  <p>Examining the structure and distribution of Papua New Guinea's population</p>
+</header>
+
+<main class="container">
+
+  <!-- POPULATION PYRAMID -->
+  <section class="section">
+    <div class="section-label">Population Structure</div>
+    <h2>The People: Population Pyramid (2026)</h2>
+    <p>
+      A <strong>population pyramid</strong> shows the age and gender structure of a country's population. PNG's pyramid has a very wide base and a narrow top — this is the shape of a country with a <span class="kw">high birth rate</span> and a young, rapidly growing population.
+    </p>
+
+    <div class="visual-wrap">
+      <!-- Population Pyramid SVG -->
+      <svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:420px;">
+        <!-- Title -->
+        <text x="340" y="22" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#1a3a28">Papua New Guinea — Population Pyramid 2026</text>
+        <text x="340" y="38" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#a09880">Source: populationpyramid.net · Estimated figures</text>
+
+        <!-- Axis labels -->
+        <text x="185" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" font-weight="500" fill="#2d6a4f">MALE</text>
+        <text x="495" y="62" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" font-weight="500" fill="#b5832a">FEMALE</text>
+
+        <!-- Center line -->
+        <line x1="340" y1="55" x2="340" y2="410" stroke="#ddd6c4" stroke-width="1"/>
+
+        <!-- Age group labels & bars -->
+        <!-- Format: age group centered at 340, male bars go left, female go right -->
+        <!-- Each row height = 22px, starting y=70 -->
+        <!-- Bar widths proportional to % of total population (each side) -->
+        <!-- Approximate PNG 2026 data (each side %) -->
+
+        <!-- 0-4: M=6.5%, F=6.2% -->
+        <rect x="197" y="72" width="143" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="72" width="136" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="85" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">0–4</text>
+
+        <!-- 5-9: M=6.2%, F=5.9% -->
+        <rect x="202" y="94" width="138" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="94" width="130" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="107" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">5–9</text>
+
+        <!-- 10-14: M=5.8%, F=5.5% -->
+        <rect x="211" y="116" width="129" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="116" width="121" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="129" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">10–14</text>
+
+        <!-- 15-19: M=5.2%, F=4.9% -->
+        <rect x="224" y="138" width="116" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="138" width="108" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="151" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">15–19</text>
+
+        <!-- 20-24: M=4.8%, F=4.6% -->
+        <rect x="233" y="160" width="107" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="160" width="102" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="173" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">20–24</text>
+
+        <!-- 25-29: M=4.2%, F=4.0% -->
+        <rect x="247" y="182" width="93" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="182" width="88" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="195" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">25–29</text>
+
+        <!-- 30-34: M=3.7%, F=3.5% -->
+        <rect x="259" y="204" width="81" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="204" width="77" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="217" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">30–34</text>
+
+        <!-- 35-39: M=3.1%, F=2.9% -->
+        <rect x="272" y="226" width="68" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="226" width="64" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="239" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">35–39</text>
+
+        <!-- 40-44: M=2.6%, F=2.4% -->
+        <rect x="283" y="248" width="57" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="248" width="53" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="261" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">40–44</text>
+
+        <!-- 45-49: M=2.1%, F=1.9% -->
+        <rect x="294" y="270" width="46" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="270" width="42" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="283" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">45–49</text>
+
+        <!-- 50-54: M=1.6%, F=1.5% -->
+        <rect x="305" y="292" width="35" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="292" width="33" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="305" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">50–54</text>
+
+        <!-- 55-59: M=1.2%, F=1.1% -->
+        <rect x="313" y="314" width="27" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="314" width="24" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="327" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">55–59</text>
+
+        <!-- 60-64: M=0.9%, F=0.8% -->
+        <rect x="320" y="336" width="20" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="336" width="18" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="349" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">60–64</text>
+
+        <!-- 65-69: M=0.6%, F=0.5% -->
+        <rect x="327" y="358" width="13" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="358" width="11" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="371" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">65–69</text>
+
+        <!-- 70+: M=0.4%, F=0.4% -->
+        <rect x="331" y="380" width="9" height="18" fill="#2d6a4f" rx="2"/>
+        <rect x="340" y="380" width="9" height="18" fill="#b5832a" rx="2"/>
+        <text x="335" y="393" text-anchor="end" font-family="DM Mono, monospace" font-size="9" fill="#6b6455">70+</text>
+
+        <!-- Annotation arrows -->
+        <text x="100" y="90" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#1a6635" font-weight="500">← WIDE BASE</text>
+        <text x="100" y="102" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#1a6635">Many young people</text>
+        <line x1="143" y1="90" x2="195" y2="81" stroke="#1a6635" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <text x="570" y="368" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#892020" font-weight="500">NARROW TOP →</text>
+        <text x="570" y="380" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#892020">Few elderly people</text>
+        <line x1="527" y1="374" x2="492" y2="374" stroke="#892020" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- x-axis labels -->
+        <text x="250" y="408" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" fill="#a09880">← 10%  7%  4%</text>
+        <text x="430" y="408" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" fill="#a09880">4%  7%  10% →</text>
+        <text x="340" y="408" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" fill="#a09880">0</text>
+      </svg>
+      <div class="visual-caption">Population Pyramid — Papua New Guinea 2026 · Source: populationpyramid.net</div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex; gap:1.5rem; margin: 0.75rem 0 1.25rem; flex-wrap:wrap;">
+      <div class="legend-row"><div class="legend-dot" style="background:#2d6a4f"></div> Male population</div>
+      <div class="legend-row"><div class="legend-dot" style="background:#b5832a"></div> Female population</div>
+    </div>
+
+    <h3>What Does the Pyramid Tell Us?</h3>
+    <div class="two-col">
+      <div class="info-box">
+        <p><strong>➤ Young Population:</strong> The pyramid's very wide base shows that a large proportion of PNG's population is under 20 years old. Approximately <strong>40–45%</strong> of the population is under the age of 15, indicating an extremely <span class="kw">young population</span>.</p>
+      </div>
+      <div class="info-box">
+        <p><strong>➤ High Dependency Ratio:</strong> Because so many people are children who do not yet work, the <span class="kw">dependency ratio</span> is very high. This means relatively few working adults must support a large number of young dependents through taxes and family income.</p>
+      </div>
+      <div class="info-box">
+        <p><strong>➤ Rapid Natural Increase:</strong> The wide base combined with a narrow top confirms PNG's high <span class="kw">natural increase</span> — births far outnumber deaths. As these young people grow up, they will require schools, healthcare, jobs, and housing.</p>
+      </div>
+      <div class="info-box">
+        <p><strong>➤ Future Pressure:</strong> As today's young generation reaches working age (15–64), the government must create enough jobs to absorb them. Failure to do so will increase unemployment, poverty, and could drive further <span class="kw">urbanization</span> to cities like Port Moresby.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- DENSITY MAP -->
+  <section class="section">
+    <div class="section-label">Population Distribution</div>
+    <h2>The Place: Population Density Map</h2>
+    <p>
+      <span class="kw">Population density</span> is not uniform across PNG. Most people live along the <strong>southern coastline</strong> and in a few urban centres, while vast interior highland regions remain sparsely populated due to difficult terrain and limited access to services.
+    </p>
+
+    <div class="visual-wrap">
+      <!-- Stylised PNG Map SVG -->
+      <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:360px;">
+        <text x="340" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#1a3a28">Papua New Guinea — Population Density Distribution</text>
+        <text x="340" y="35" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#a09880">Schematic map · Darker shade = higher population density</text>
+
+        <!-- Ocean background -->
+        <rect x="0" y="40" width="680" height="310" fill="#d6eaf4" rx="0"/>
+
+        <!-- Coral Sea label -->
+        <text x="350" y="330" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#5b93b0" font-style="italic">Coral Sea</text>
+        <!-- Pacific Ocean label -->
+        <text x="560" y="80" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#5b93b0" font-style="italic">Pacific Ocean</text>
+        <!-- Bismarck Sea -->
+        <text x="430" y="130" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" fill="#5b93b0" font-style="italic">Bismarck Sea</text>
+
+        <!-- Main Island of New Guinea (eastern half = PNG) -->
+        <!-- Rough polygon for PNG mainland -->
+        <polygon points="
+          90,100
+          130,75
+          180,68
+          240,72
+          300,78
+          360,85
+          400,90
+          420,100
+          440,115
+          450,135
+          440,165
+          420,185
+          400,200
+          380,220
+          360,240
+          340,265
+          310,285
+          280,295
+          250,300
+          220,295
+          190,280
+          160,265
+          130,245
+          100,225
+          75,200
+          60,175
+          55,145
+          65,120
+          90,100
+        " fill="#74c69d" stroke="#5aaa87" stroke-width="1"/>
+
+        <!-- Highland region (sparse) -->
+        <polygon points="150,120 200,110 260,115 310,125 340,140 320,165 280,175 240,170 200,160 160,150 140,135" fill="#40916c"/>
+
+        <!-- Dense coastal areas -->
+        <!-- Port Moresby region (south) -->
+        <ellipse cx="290" cy="255" rx="30" ry="18" fill="#1a3a28"/>
+        <!-- Lae region (north coast) -->
+        <ellipse cx="340" cy="165" rx="22" ry="14" fill="#1a3a28"/>
+        <!-- Madang -->
+        <ellipse cx="260" cy="120" rx="15" ry="10" fill="#2d6a4f"/>
+        <!-- Kokopo / Rabaul -->
+        <ellipse cx="490" cy="160" rx="15" ry="10" fill="#2d6a4f"/>
+        <!-- Mt Hagen (highland urban) -->
+        <ellipse cx="200" cy="155" rx="14" ry="9" fill="#2d6a4f"/>
+
+        <!-- New Britain Island -->
+        <ellipse cx="510" cy="170" rx="80" ry="30" fill="#74c69d" stroke="#5aaa87" stroke-width="1"/>
+        <ellipse cx="490" cy="162" rx="18" ry="8" fill="#2d6a4f"/>
+
+        <!-- New Ireland Island -->
+        <path d="M540,90 Q560,100 580,110 Q590,120 585,135 Q580,148 570,155 Q560,160 545,155 Q535,145 530,130 Q525,115 530,100 Z" fill="#74c69d" stroke="#5aaa87" stroke-width="1"/>
+
+        <!-- Bougainville -->
+        <ellipse cx="610" cy="190" rx="25" ry="45" fill="#74c69d" stroke="#5aaa87" stroke-width="1"/>
+
+        <!-- Indonesia border (west) -->
+        <line x1="90" y1="100" x2="55" y2="145" stroke="#888" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="55" y1="145" x2="65" y2="175" stroke="#888" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="65" y1="175" x2="75" y2="200" stroke="#888" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="35" y="155" font-family="DM Mono, monospace" font-size="8" fill="#888" transform="rotate(-20,35,155)">Indonesia</text>
+        <text x="38" y="163" font-family="DM Mono, monospace" font-size="8" fill="#888" transform="rotate(-20,38,163)">(border)</text>
+
+        <!-- Australia (schematic south) -->
+        <rect x="200" y="340" width="200" height="5" fill="#c8b86a" rx="2"/>
+        <text x="300" y="352" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" fill="#8a7a40">Australia (150km south)</text>
+
+        <!-- City labels -->
+        <!-- Port Moresby -->
+        <circle cx="290" cy="255" r="5" fill="#fff" stroke="#1a3a28" stroke-width="1.5"/>
+        <text x="304" y="252" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#1a3a28">Port Moresby</text>
+        <text x="304" y="263" font-family="DM Mono, monospace" font-size="8" fill="#3d3a30">(Capital · High density)</text>
+
+        <!-- Lae -->
+        <circle cx="340" cy="165" r="4" fill="#fff" stroke="#1a3a28" stroke-width="1.5"/>
+        <text x="352" y="162" font-family="DM Mono, monospace" font-size="9" fill="#1a3a28">Lae</text>
+
+        <!-- Madang -->
+        <circle cx="260" cy="120" r="3" fill="#fff" stroke="#2d6a4f" stroke-width="1.5"/>
+        <text x="270" y="117" font-family="DM Mono, monospace" font-size="9" fill="#1a3a28">Madang</text>
+
+        <!-- Mt Hagen -->
+        <circle cx="200" cy="155" r="3" fill="#fff" stroke="#2d6a4f" stroke-width="1.5"/>
+        <text x="211" y="153" font-family="DM Mono, monospace" font-size="9" fill="#1a3a28">Mt. Hagen</text>
+
+        <!-- North arrow -->
+        <text x="630" y="70" text-anchor="middle" font-family="DM Mono, monospace" font-size="16" fill="#1a3a28" font-weight="700">N</text>
+        <line x1="630" y1="75" x2="630" y2="95" stroke="#1a3a28" stroke-width="2"/>
+        <polygon points="630,75 626,85 630,82 634,85" fill="#1a3a28"/>
+
+        <!-- Legend box -->
+        <rect x="30" y="240" width="130" height="100" fill="white" rx="6" stroke="#ddd6c4" stroke-width="1"/>
+        <text x="95" y="257" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" font-weight="500" fill="#3d3a30" letter-spacing="0.05em">DENSITY KEY</text>
+        <rect x="38" y="263" width="14" height="10" fill="#1a3a28" rx="2"/><text x="58" y="272" font-family="DM Mono, monospace" font-size="8" fill="#3d3a30">Very high (city)</text>
+        <rect x="38" y="279" width="14" height="10" fill="#2d6a4f" rx="2"/><text x="58" y="288" font-family="DM Mono, monospace" font-size="8" fill="#3d3a30">High (urban)</text>
+        <rect x="38" y="295" width="14" height="10" fill="#40916c" rx="2"/><text x="58" y="304" font-family="DM Mono, monospace" font-size="8" fill="#3d3a30">Medium (highlands)</text>
+        <rect x="38" y="311" width="14" height="10" fill="#74c69d" rx="2"/><text x="58" y="320" font-family="DM Mono, monospace" font-size="8" fill="#3d3a30">Low (rural/remote)</text>
+      </svg>
+      <div class="visual-caption">Population Density Map — Papua New Guinea · Schematic representation based on World Bank &amp; UN data</div>
+    </div>
+
+    <h3>Where Do Most People Live?</h3>
+    <div class="two-col">
+      <div>
+        <p>
+          Most of PNG's population is concentrated along the <strong>southern and northern coastal strips</strong>, particularly around major urban centres. <strong>Port Moresby</strong>, the capital city, is the most densely populated area in the country. Other significant urban concentrations include <strong>Lae</strong> (the main industrial city), <strong>Madang</strong>, and <strong>Mt. Hagen</strong> in the highlands.
+        </p>
+        <p>
+          The interior highland regions are home to many communities but have lower density due to mountainous terrain and limited road access. The remotest areas — particularly island provinces and jungle interiors — have very sparse <span class="kw">population density</span>.
+        </p>
+      </div>
+      <div>
+        <div class="card">
+          <h3 style="margin-top:0">Why Do People Live Near Coasts &amp; Cities?</h3>
+          <ul style="font-size:0.88rem; padding-left:1.2rem; color:var(--ink-mid); line-height:1.8;">
+            <li><strong>Employment:</strong> Ports, factories, government offices, and markets are concentrated in coastal cities</li>
+            <li><strong>Transportation:</strong> Coastal access allows shipping and trade; roads are more developed</li>
+            <li><strong>Services:</strong> Hospitals, schools, and utilities are concentrated in urban areas</li>
+            <li><strong>Fertile land:</strong> River deltas and coastal lowlands support agriculture</li>
+            <li><strong>Trade &amp; commerce:</strong> Business activity draws people to economic centres</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- LIFE IN PNG -->
+  <section class="section">
+    <div class="section-label">Real Life Photos</div>
+    <h2>What Does Life Look Like in PNG?</h2>
+    <p>Papua New Guinea displays a sharp contrast between modern urban life and traditional village communities. The following scenes represent everyday realities experienced by people across the country:</p>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="photo-placeholder" style="background:#e8f5e9;">
+          🏙️
+          <span style="font-size:0.7rem; color:var(--ink-soft); font-family:'DM Mono',monospace;">Urban Port Moresby</span>
+        </div>
+        <div class="photo-cap">
+          <strong>Crowded Urban Streets — Port Moresby</strong>
+          Rapid urbanization has led to overcrowded roads, informal markets, and pressure on city infrastructure. Many residents live in informal settlements on the city's outskirts.
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder" style="background:#f3e5f5;">
+          🏡
+          <span style="font-size:0.7rem; color:var(--ink-soft); font-family:'DM Mono',monospace;">Rural Village Life</span>
+        </div>
+        <div class="photo-cap">
+          <strong>Traditional Village Community</strong>
+          Many PNG citizens still live in remote villages, relying on subsistence farming and traditional practices. Access to healthcare and education is limited in these areas.
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder" style="background:#fff8e1;">
+          🏥
+          <span style="font-size:0.7rem; color:var(--ink-soft); font-family:'DM Mono',monospace;">Healthcare Access</span>
+        </div>
+        <div class="photo-cap">
+          <strong>Overcrowded Health Clinics</strong>
+          PNG faces a serious healthcare shortage. Clinics in Port Moresby and other cities are frequently overcrowded, with long waiting times and insufficient medical staff to serve the growing population.
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder" style="background:#e3f2fd;">
+          🎒
+          <span style="font-size:0.7rem; color:var(--ink-soft); font-family:'DM Mono',monospace;">Education Challenges</span>
+        </div>
+        <div class="photo-cap">
+          <strong>Schools Lacking Resources</strong>
+          Many schools in PNG lack trained teachers, textbooks, and adequate classrooms. The World Bank has described PNG's education system as facing a "human capital crisis" due to chronic underfunding.
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder" style="background:#fce4ec;">
+          🏗️
+          <span style="font-size:0.7rem; color:var(--ink-soft); font-family:'DM Mono',monospace;">Informal Settlements</span>
+        </div>
+        <div class="photo-cap">
+          <strong>Informal Settlements Growing</strong>
+          As rural migrants arrive in cities, they often cannot afford formal housing and build informal settlements (squatter communities). These lack clean water, sanitation, and legal land rights.
+        </div>
+      </div>
+
+      <div class="photo-card">
+        <div class="photo-placeholder" style="background:#e8f4fd;">
+          🌿
+          <span style="font-size:0.7rem; color:var(--ink-soft); font-family:'DM Mono',monospace;">Natural Environment</span>
+        </div>
+        <div class="photo-cap">
+          <strong>Rainforests &amp; Natural Resources</strong>
+          PNG is rich in natural resources including timber, minerals, and oil. However, poor governance and population pressure are threatening the natural environment and indigenous communities.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Papua New Guinea Population Policy Report &nbsp;·&nbsp; <span>Draco</span> &nbsp;·&nbsp; IB MYP Grade 8 I&amp;S · Unit 4: Population Change · 2025–2026</p>
+</footer>
+
+</body>
+</html>

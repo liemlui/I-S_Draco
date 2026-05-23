@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PNG Population Policy — Decision Room</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .eval-block {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .eval-head {
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .eval-head.s1 { background: #1a3a28; }
+    .eval-head.s2 { background: #1a2e3a; }
+    .eval-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.2);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .eval-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: white;
+      margin: 0;
+    }
+    .eval-head p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      margin: 0.2rem 0 0;
+    }
+    .eval-body {
+      padding: 1.5rem;
+    }
+    .weight-bar {
+      margin: 1.25rem 0;
+    }
+    .weight-bar label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--cream-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .verdict-box {
+      background: var(--green-dark);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      margin-top: 1.5rem;
+    }
+    .verdict-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+    .verdict-box p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    .stakeholder-section {
+      margin-top: 2rem;
+    }
+    .stakeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .stake-card {
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.1rem;
+      border: 1px solid transparent;
+    }
+    .stake-card .stake-top {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .stake-emoji { font-size: 1.6rem; }
+    .stake-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .stake-card p { font-size: 0.84rem; margin: 0; line-height: 1.6; }
+
+    .support { background: #eaf6ee; border-color: #aedcba; }
+    .support .stake-role { color: #1a6635; }
+
+    .concern { background: #fff8ed; border-color: #f4d87a; }
+    .concern .stake-role { color: #7a5510; }
+
+    .neutral { background: #f0f4ff; border-color: #b0c2f0; }
+    .neutral .stake-role { color: #1a3580; }
+
+    .oppose { background: #fff0f0; border-color: #f0b0b0; }
+    .oppose .stake-role { color: #8b1a1a; }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .compare-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.7rem 1rem;
+      text-align: left;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .compare-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--ink-mid);
+      line-height: 1.5;
+    }
+    .compare-table tr:nth-child(even) td { background: #fafaf7; }
+    .compare-table td.pro { color: #1a6635; font-weight: 500; }
+    .compare-table td.con { color: #892020; font-weight: 500; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 3px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+    .badge-pro { background: #d4f4de; color: #1a6635; }
+    .badge-con { background: #fde8e8; color: #892020; }
+    .badge-neutral { background: #e8eeff; color: #1a3580; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      PNG Population Policy
+      <span>Population Consultant Report · 2025–2026</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Fact Sheet</a></li>
+      <li><a href="data.html">Where &amp; Who</a></li>
+      <li><a href="inquiry.html">Socio-Economics</a></li>
+      <li><a href="evaluation.html" class="active">Decision Room</a></li>
+      <li><a href="bibliography.html">Bibliography</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="hero-badge">Critical Evaluation · Criterion D · IB MYP Grade 8</div>
+  <h1>The Decision Room</h1>
+  <p>Weighing the pros and cons of each policy solution and examining how different stakeholders would respond</p>
+</header>
+
+<main class="container">
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="section-label">Criterion D — Critical Thinking</div>
+    <h2>How a Good Consultant Evaluates Ideas</h2>
+    <p>
+      As a Population Consultant, it is not enough to suggest solutions — we must <strong>critically evaluate</strong> them. Every policy has strengths and weaknesses. Every plan benefits some people and may create difficulties for others. This section weighs the evidence for and against each proposed solution, and examines how different <strong>stakeholders</strong> (groups of people affected by the decision) would react.
+    </p>
+    <div class="info-box">
+      <p><strong>Key question to keep in mind:</strong> Which solution would a responsible government prioritise — and why? Is one solution better in the short-term while the other is better in the long-term? Can both be implemented together?</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- SOLUTION 1 EVALUATION -->
+  <div class="eval-block">
+    <div class="eval-head s1">
+      <div class="eval-num">01</div>
+      <div>
+        <h2>Build Affordable Housing &amp; Improve Public Transportation</h2>
+        <p>Infrastructure solution · Medium-term implementation · High capital cost</p>
+      </div>
+    </div>
+    <div class="eval-body">
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Strengths (Pros)</h4>
+          <ul>
+            <li>Directly addresses the most urgent visible crisis — overcrowded informal settlements in Port Moresby</li>
+            <li>Provides safe, legal shelter with access to clean water and sanitation — reduces disease risks</li>
+            <li>Creates thousands of construction and transportation jobs, stimulating the local economy</li>
+            <li>Improved transportation reduces time and money spent commuting, increasing workers' productivity</li>
+            <li>Better housing conditions improve mental health, safety, and children's school performance</li>
+            <li>Signals government commitment to urban residents, reducing social unrest</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Weaknesses (Cons)</h4>
+          <ul>
+            <li>Extremely expensive upfront — PNG's government has limited revenue to fund large infrastructure projects</li>
+            <li>Construction timelines are long (5–10 years minimum for significant impact)</li>
+            <li>Better urban housing could attract even more rural migrants, intensifying the urbanisation pressure it aims to solve</li>
+            <li>Land ownership disputes are complex in PNG customary law — acquiring land for housing is legally difficult</li>
+            <li>Without parallel job creation, people in new housing may still be unemployed and unable to pay rent</li>
+            <li>Maintenance and operational costs of new infrastructure are ongoing and expensive</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feasibility bars -->
+      <div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="weight-bar">
+          <label>Economic Effectiveness</label>
+          <div class="bar-track"><div class="bar-fill" style="width:65%;background:#2d6a4f"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Moderate–High (65%)</span>
+        </div>
+        <div class="weight-bar">
+          <label>Social Impact</label>
+          <div class="bar-track"><div class="bar-fill" style="width:80%;background:#2d6a4f"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">High (80%)</span>
+        </div>
+        <div class="weight-bar">
+          <label>Implementation Difficulty</label>
+          <div class="bar-track"><div class="bar-fill" style="width:75%;background:#b5832a"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Difficult (75%)</span>
+        </div>
+        <div class="weight-bar">
+          <label>Speed of Impact</label>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:#b5832a"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Slow (40%) — long-term</span>
+        </div>
+      </div>
+
+      <!-- Stakeholder reactions for Solution 1 -->
+      <div class="stakeholder-section">
+        <h3>How Would Different People React to Solution 1?</h3>
+        <div class="stakeholder-grid">
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">👨‍👩‍👧</span>
+              <span class="stake-role">Urban Low-Income Families</span>
+            </div>
+            <p><span class="badge badge-pro">Strongly Support</span> Families living in informal settlements would benefit enormously. Access to safe housing, clean water, and transportation would transform their daily lives and their children's futures.</p>
+          </div>
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">🏗️</span>
+              <span class="stake-role">Construction Workers</span>
+            </div>
+            <p><span class="badge badge-pro">Support</span> Thousands of new jobs in construction, engineering, and infrastructure management would be created. This gives skilled and unskilled workers income and career opportunities.</p>
+          </div>
+          <div class="stake-card concern">
+            <div class="stake-top">
+              <span class="stake-emoji">💰</span>
+              <span class="stake-role">Government Budget Planners</span>
+            </div>
+            <p><span class="badge badge-con">Concerned</span> Finance ministers would worry about the enormous cost and whether PNG can sustain the debt required to fund major infrastructure without damaging other public services.</p>
+          </div>
+          <div class="stake-card neutral">
+            <div class="stake-top">
+              <span class="stake-emoji">🌾</span>
+              <span class="stake-role">Rural Village Communities</span>
+            </div>
+            <p><span class="badge badge-neutral">Mixed</span> Rural communities might fear that improving cities will attract even more people away from villages, weakening traditional communities and reducing agricultural labour.</p>
+          </div>
+          <div class="stake-card oppose">
+            <div class="stake-top">
+              <span class="stake-emoji">🏘️</span>
+              <span class="stake-role">Existing Landowners</span>
+            </div>
+            <p><span class="badge badge-con">Oppose</span> In PNG customary law, land is tied to clans and families. Government housing projects require acquiring land, which can clash directly with customary ownership rights — a major political obstacle.</p>
+          </div>
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">👶</span>
+              <span class="stake-role">Young Children</span>
+            </div>
+            <p><span class="badge badge-pro">Benefit</span> Children in safer housing with improved sanitation have lower disease rates, better nutrition outcomes, and are more likely to attend and succeed in school.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-box">
+        <h3>Consultant's Verdict on Solution 1</h3>
+        <p>Solution 1 addresses the most urgent and visible dimension of PNG's population problem — the housing and infrastructure crisis in growing cities. It would significantly improve quality of life for the poorest urban residents. However, its high cost and slow implementation timeline mean it cannot be the only strategy. It is most effective when combined with Solution 2, which addresses the deeper root of the problem: the lack of education and economic opportunity that drives people to cities in the first place.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION 2 EVALUATION -->
+  <div class="eval-block">
+    <div class="eval-head s2">
+      <div class="eval-num">02</div>
+      <div>
+        <h2>Expand Education &amp; Vocational Job Training Programs</h2>
+        <p>Human capital solution · Long-term impact · High social dividend</p>
+      </div>
+    </div>
+    <div class="eval-body">
+
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Strengths (Pros)</h4>
+          <ul>
+            <li>Addresses the root cause: lack of skills and opportunity that drives poverty and harmful urban migration</li>
+            <li>Higher education levels are strongly linked to lower birth rates over time — slowing <span class="kw">natural increase</span></li>
+            <li>Vocational training creates workers with skills matching actual industry needs, reducing unemployment</li>
+            <li>Better-educated citizens generate more tax revenue, strengthening government finances long-term</li>
+            <li>Skilled workers in rural areas may remain in or return to communities, slowing <span class="kw">urbanization</span></li>
+            <li>Improved education reduces inequality and social unrest over the long term</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Weaknesses (Cons)</h4>
+          <ul>
+            <li>Benefits take 10–20 years to fully materialise — does not help people suffering now</li>
+            <li>Requires large, sustained funding — difficult when the government budget is already stretched</li>
+            <li>Reaching remote rural communities with quality education is logistically very challenging</li>
+            <li>Teacher shortages mean training new qualified educators takes years</li>
+            <li>Educated graduates may emigrate abroad if PNG's economy cannot offer them matching employment opportunities</li>
+            <li>Families in poverty may keep children out of school to work and contribute income — policy must address this</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feasibility bars -->
+      <div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="weight-bar">
+          <label>Long-Term Economic Impact</label>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;background:#2d6a4f"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Very High (90%)</span>
+        </div>
+        <div class="weight-bar">
+          <label>Social Equity Impact</label>
+          <div class="bar-track"><div class="bar-fill" style="width:85%;background:#2d6a4f"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Very High (85%)</span>
+        </div>
+        <div class="weight-bar">
+          <label>Implementation Difficulty</label>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;background:#b5832a"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Moderate (60%)</span>
+        </div>
+        <div class="weight-bar">
+          <label>Speed of Impact</label>
+          <div class="bar-track"><div class="bar-fill" style="width:25%;background:#b5832a"></div></div>
+          <span style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ink-soft)">Very Slow (25%) — generational</span>
+        </div>
+      </div>
+
+      <!-- Stakeholder reactions for Solution 2 -->
+      <div class="stakeholder-section">
+        <h3>How Would Different People React to Solution 2?</h3>
+        <div class="stakeholder-grid">
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">🎓</span>
+              <span class="stake-role">Young Students &amp; Teenagers</span>
+            </div>
+            <p><span class="badge badge-pro">Strongly Support</span> Young people would directly benefit from improved school quality, more teachers, and vocational training that gives them real pathways to employment and economic independence.</p>
+          </div>
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">🏢</span>
+              <span class="stake-role">Business &amp; Industry Leaders</span>
+            </div>
+            <p><span class="badge badge-pro">Support</span> PNG businesses struggle to find skilled workers locally. A better-educated workforce would reduce the cost of importing expertise and increase productivity across all industries.</p>
+          </div>
+          <div class="stake-card concern">
+            <div class="stake-top">
+              <span class="stake-emoji">👴</span>
+              <span class="stake-role">Elderly Retirees</span>
+            </div>
+            <p><span class="badge badge-neutral">Partial Concern</span> Elderly citizens may worry that government money spent on education means less funding for healthcare and pensions, which they depend on more immediately. They may prefer investment in healthcare over schools.</p>
+          </div>
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">👩‍⚕️</span>
+              <span class="stake-role">Rural Community Leaders</span>
+            </div>
+            <p><span class="badge badge-pro">Support</span> If vocational training is made available in rural areas, community leaders would welcome it. Skilled workers who stay in villages strengthen local economies and reduce the pull toward cities.</p>
+          </div>
+          <div class="stake-card concern">
+            <div class="stake-top">
+              <span class="stake-emoji">💼</span>
+              <span class="stake-role">Current Unemployed Adults</span>
+            </div>
+            <p><span class="badge badge-con">Concern</span> Adults currently unemployed and struggling need jobs now — not in 15 years. They may feel education investment bypasses them in favour of future generations while their immediate suffering continues.</p>
+          </div>
+          <div class="stake-card support">
+            <div class="stake-top">
+              <span class="stake-emoji">🌍</span>
+              <span class="stake-role">International Aid Donors</span>
+            </div>
+            <p><span class="badge badge-pro">Strongly Support</span> The World Bank and UN agencies consistently advocate for education investment as the most effective long-term development tool. International funding is more likely to be available for education programs than housing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-box">
+        <h3>Consultant's Verdict on Solution 2</h3>
+        <p>Solution 2 tackles the structural roots of PNG's population challenges — low human capital, limited employment opportunities, and poor health literacy. Its impact is transformational but generational: the full benefits will not be seen for 10–20 years. However, research consistently shows that investing in education is the most cost-effective long-term development strategy. One important social benefit is that better-educated women typically choose to have fewer children, which would gradually reduce the birth rate and ease future population pressures.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <section class="section">
+    <div class="section-label">Comparative Evaluation</div>
+    <h2>Weighing the Two Solutions Side by Side</h2>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Solution 1: Housing &amp; Transport</th>
+            <th>Solution 2: Education &amp; Training</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Who it helps most</strong></td>
+            <td>Urban poor, informal settlement residents, low-income workers</td>
+            <td>Young people, future workforce, rural communities, businesses</td>
+          </tr>
+          <tr>
+            <td><strong>Cost to government</strong></td>
+            <td class="con">Very high — major infrastructure investment</td>
+            <td class="con">High — sustained spending over many years</td>
+          </tr>
+          <tr>
+            <td><strong>Speed of benefit</strong></td>
+            <td class="neutral">Medium-term: visible improvement in 5–10 years</td>
+            <td class="con">Long-term: full impact in 15–20 years</td>
+          </tr>
+          <tr>
+            <td><strong>Addresses root cause?</strong></td>
+            <td class="neutral">Partially — treats symptoms of urbanization</td>
+            <td class="pro">Yes — reduces the conditions that cause poverty and migration</td>
+          </tr>
+          <tr>
+            <td><strong>Risk factors</strong></td>
+            <td>Land disputes; may attract more migrants; high debt</td>
+            <td>Results delayed; skilled workers may emigrate; reaching remote areas is hard</td>
+          </tr>
+          <tr>
+            <td><strong>International support likely?</strong></td>
+            <td class="neutral">Moderate — World Bank funds infrastructure selectively</td>
+            <td class="pro">High — UN, World Bank &amp; NGOs strongly prioritise education aid</td>
+          </tr>
+          <tr>
+            <td><strong>Overall recommendation</strong></td>
+            <td><span class="badge badge-neutral">High Priority — Urgent</span></td>
+            <td><span class="badge badge-pro">Essential — Long-term Foundation</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FINAL RECOMMENDATION -->
+  <section class="section">
+    <div class="section-label">Final Recommendation</div>
+    <h2>The Consultant's Final Policy Recommendation</h2>
+    <div class="status-report">
+      <div class="status-icon">🏛️</div>
+      <div>
+        <h3>Implement Both Solutions Together — Phased Approach</h3>
+        <p>
+          Neither solution alone is sufficient. PNG's government should pursue <strong>both policies simultaneously</strong>, prioritised by urgency. In the short-term (next 5 years), prioritise housing and transportation investment to address the immediate crisis affecting hundreds of thousands of city residents today. In parallel, begin the long-term foundation of expanding education and vocational training — the solution that will ultimately change the country's trajectory over the next generation. Together, these solutions attack the problem from both ends: relieving current suffering while building conditions for a better future.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Papua New Guinea Population Policy Report &nbsp;·&nbsp; <span>Draco</span> &nbsp;·&nbsp; IB MYP Grade 8 I&amp;S · Unit 4: Population Change · 2025–2026</p>
+</footer>
+
+</body>
+</html>
